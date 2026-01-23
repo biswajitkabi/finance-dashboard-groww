@@ -4,7 +4,7 @@
 
 **A modern, real-time finance monitoring dashboard with customizable widgets and multi-API support.**
 
-[Live Demo](https://finance-dashboard-groww-biswajit.vercel.app/) · [Report Bug](#) · [Request Feature](#)
+[Live Demo](https://finance-dashboard-groww-biswajit.vercel.app/)
 
 </div>
 
@@ -170,7 +170,6 @@ https://api.indianapi.in/finance/nse/stock?symbol=RELIANCE&apikey=YOUR_KEY
 | Finnhub | 60 calls/min | Real-time stock data |
 | IndianAPI | Varies | Check documentation |
 
-The dashboard includes built-in rate limiting to prevent exceeding API quotas.
 
 ---
 
