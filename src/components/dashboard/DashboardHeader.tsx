@@ -68,10 +68,10 @@ export function DashboardHeader() {
               </div>
               <div>
                 <h1 className="text-xl font-bold text-gray-900 dark:text-gray-100">
-                  FinBoard
+                  FinBoard-Finance Dashboard
                 </h1>
                 <p className="text-xs text-gray-500 dark:text-gray-400">
-                  Finance Dashboard
+                  Connect to APIs and build your custom dashboard
                 </p>
               </div>
             </div>

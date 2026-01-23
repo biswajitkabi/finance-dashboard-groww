@@ -3,19 +3,16 @@
 import React from 'react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { GripVertical, Settings, Trash2 } from 'lucide-react';
+import { GripVertical, Trash2 } from 'lucide-react';
 import { WidgetConfig } from '@/types';
-import { TableWidget } from '@/components/widgets/TableWidget';
-import { CardWidget } from '@/components/widgets/CardWidget';
-import { ChartWidget } from '@/components/widgets/ChartWidget';
+import { GenericWidget } from '@/components/widgets/GenericWidget';
 
 interface WidgetWrapperProps {
   widget: WidgetConfig;
   onRemove: (id: string) => void;
-  onConfigure?: (id: string) => void;
 }
 
-export function WidgetWrapper({ widget, onRemove, onConfigure }: WidgetWrapperProps) {
+export function WidgetWrapper({ widget, onRemove }: WidgetWrapperProps) {
   const {
     attributes,
     listeners,
@@ -31,37 +28,6 @@ export function WidgetWrapper({ widget, onRemove, onConfigure }: WidgetWrapperPr
     opacity: isDragging ? 0.5 : 1,
   };
 
-  const renderWidget = () => {
-    switch (widget.type) {
-      case 'table':
-        return (
-          <TableWidget
-            title={widget.title}
-            symbols={widget.config?.symbols}
-          />
-        );
-      case 'card':
-        return (
-          <CardWidget
-            title={widget.title}
-            cardType={widget.config?.cardType || 'watchlist'}
-            symbols={widget.config?.symbols}
-          />
-        );
-      case 'chart':
-        return (
-          <ChartWidget
-            title={widget.title}
-            symbol={widget.config?.symbol || 'AAPL'}
-            chartType={widget.config?.chartType || 'line'}
-            interval={widget.config?.interval || 'daily'}
-          />
-        );
-      default:
-        return null;
-    }
-  };
-
   return (
     <div ref={setNodeRef} style={style} className="relative group">
       {/* Widget Controls */}
@@ -74,15 +40,6 @@ export function WidgetWrapper({ widget, onRemove, onConfigure }: WidgetWrapperPr
         >
           <GripVertical className="w-4 h-4 text-gray-600 dark:text-gray-400" />
         </button>
-        {onConfigure && (
-          <button
-            onClick={() => onConfigure(widget.id)}
-            className="p-2 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700"
-            title="Configure widget"
-          >
-            <Settings className="w-4 h-4 text-gray-600 dark:text-gray-400" />
-          </button>
-        )}
         <button
           onClick={() => {
             if (confirm('Are you sure you want to remove this widget?')) {
@@ -96,8 +53,14 @@ export function WidgetWrapper({ widget, onRemove, onConfigure }: WidgetWrapperPr
         </button>
       </div>
 
-      {/* Widget Content */}
-      {renderWidget()}
+      {/* Widget Content - Use Generic Widget */}
+      <GenericWidget
+        title={widget.title}
+        apiEndpoint={widget.apiEndpoint}
+        selectedFields={widget.selectedFields || []}
+        refreshInterval={widget.refreshInterval}
+        displayMode={widget.config?.displayMode as 'card' | 'table' | 'chart'}
+      />
     </div>
   );
 }
