@@ -10,7 +10,7 @@
 
 ---
 
-## 🚀 Features
+##  Features
 
 ### Core Functionality
 -  **Dynamic Widget System** - Add, remove, and configure widgets with any financial API
@@ -31,7 +31,7 @@
 
 ---
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 | Category | Technologies |
 |----------|-------------|
@@ -47,7 +47,7 @@
 
 ---
 
-## 📋 Prerequisites
+##  Prerequisites
 
 Before you begin, ensure you have:
 
@@ -57,7 +57,7 @@ Before you begin, ensure you have:
 
 ---
 
-## ⚡ Quick Start
+##  Quick Start
 
 ### 1. Clone Repository
 
@@ -102,7 +102,7 @@ npm start
 
 ---
 
-## 🎯 Usage Guide
+##  Usage Guide
 
 ### Adding a Widget
 
@@ -133,7 +133,7 @@ Click the moon/sun icon in the header to toggle between dark and light modes.
 
 ---
 
-## 🔌 Supported APIs
+##  Supported APIs
 
 ### Pre-configured Examples
 
@@ -156,13 +156,13 @@ https://api.indianapi.in/finance/nse/stock?symbol=RELIANCE&apikey=YOUR_KEY
 
 ---
 
-## 🚢 Deployment
+##  Deployment
 
 **Live Demo:** [https://finance-dashboard-groww-biswajit.vercel.app/](https://finance-dashboard-groww-biswajit.vercel.app/)
 
 ---
 
-## 📝 API Rate Limits
+##  API Rate Limits
 
 | Provider | Free Tier Limit | Note |
 |----------|----------------|------|
