@@ -116,7 +116,10 @@ export function ChartWidget({
                   borderRadius: '8px',
                   color: '#fff',
                 }}
-                formatter={(value: number) => [formatCurrency(value), 'Price']}
+                formatter={(value: number | undefined) => [
+                  value !== undefined ? formatCurrency(value) : '-',
+                  'Price'
+                ]}
               />
               <Line
                 type="monotone"
@@ -151,7 +154,10 @@ export function ChartWidget({
                   borderRadius: '8px',
                   color: '#fff',
                 }}
-                formatter={(value: number) => [formatCurrency(value), 'Price']}
+                formatter={(value: number | undefined) => [
+                  value !== undefined ? formatCurrency(value) : '-',
+                  'Price'
+                ]}
               />
               <Bar dataKey="high" fill="#10B981" />
               <Bar dataKey="low" fill="#EF4444" />

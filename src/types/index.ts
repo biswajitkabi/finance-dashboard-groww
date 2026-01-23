@@ -13,7 +13,11 @@ export interface WidgetConfig {
   position: number;
   apiEndpoint: string;
   refreshInterval: number; // in seconds
-  config?: {
+  selectedFields: string[]; // Changed from optional to required (matching your AddWidgetModal)
+  config: {
+    // Display mode for flexibility
+    displayMode?: string;
+    
     // For Table Widget
     itemsPerPage?: number;
     searchEnabled?: boolean;
@@ -27,7 +31,6 @@ export interface WidgetConfig {
     symbol?: string;
     interval?: ChartInterval;
   };
-  selectedFields?: string[];
   createdAt: number;
 }
 
