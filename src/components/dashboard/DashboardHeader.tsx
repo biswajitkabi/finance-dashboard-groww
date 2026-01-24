@@ -7,6 +7,24 @@ import { Button } from '@/components/ui/Button';
 import { useDashboardStore } from '@/store/useDashboardStore';
 import { AddWidgetModal } from './AddWidgetModal';
 
+const AnalyticsLogo = () => (
+  <svg
+    viewBox="0 0 64 64"
+    className="w-6 h-6 text-gray-900 dark:text-white"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    {/* Bars */}
+    <rect x="18" y="26" width="6" height="16" rx="3" fill="currentColor" />
+    <rect x="29" y="20" width="6" height="22" rx="3" fill="currentColor" />
+    <rect x="40" y="28" width="6" height="14" rx="3" fill="currentColor" />
+
+    {/* Base line */}
+    <rect x="16" y="44" width="32" height="4" rx="2" fill="currentColor" />
+  </svg>
+);
+
+
 export function DashboardHeader() {
   const { clearDashboard, exportConfig, importConfig } = useDashboardStore();
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
@@ -60,15 +78,15 @@ export function DashboardHeader() {
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-xl">F</span>
+              <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700">
+                 <AnalyticsLogo />
               </div>
               <div>
                 <h1 className="text-xl font-bold text-gray-900 dark:text-gray-100">
                   FinBoard
                 </h1>
                 <p className="text-xs text-gray-500 dark:text-gray-400">
-                  Finance Dashboard
+                  Customizable Finance Dashboard
                 </p>
               </div>
             </div>

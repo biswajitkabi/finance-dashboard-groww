@@ -7,7 +7,8 @@ export const useDashboardStore = create<DashboardState>()(
     (set, get) => ({
       widgets: [],
       theme: 'light',
-      setTheme: (theme: string) => {
+      
+      setTheme: (theme: 'light' | 'dark') => { 
         set({ theme });
       },
 
