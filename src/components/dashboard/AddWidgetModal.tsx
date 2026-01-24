@@ -329,7 +329,6 @@ export function AddWidgetModal({ isOpen, onClose }: AddWidgetModalProps) {
               : "text-gray-600 dark:text-gray-400"
           }`}
         >
-          <Sparkles className="w-4 h-4 inline mr-2" />
           Use Template
         </button>
         <button
