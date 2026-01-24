@@ -3,16 +3,19 @@
 import React from 'react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { GripVertical, Trash2 } from 'lucide-react';
+import { GripVertical, Trash2, Settings } from 'lucide-react';
 import { WidgetConfig } from '@/types';
-import { GenericWidget } from '@/components/widgets/GenericWidget';
+import { TableWidget } from '@/components/widgets/TableWidget';
+import { CardWidget } from '@/components/widgets/CardWidget';
+import { ChartWidget } from '@/components/widgets/ChartWidget';
 
 interface WidgetWrapperProps {
   widget: WidgetConfig;
   onRemove: (id: string) => void;
+  onConfigure?: (id: string) => void;
 }
 
-export function WidgetWrapper({ widget, onRemove }: WidgetWrapperProps) {
+export function WidgetWrapper({ widget, onRemove, onConfigure }: WidgetWrapperProps) {
   const {
     attributes,
     listeners,
@@ -28,6 +31,47 @@ export function WidgetWrapper({ widget, onRemove }: WidgetWrapperProps) {
     opacity: isDragging ? 0.5 : 1,
   };
 
+  const renderWidget = () => {
+    switch (widget.type) {
+      case 'table':
+        return (
+          <TableWidget
+            title={widget.title}
+            apiEndpoint={widget.apiEndpoint}
+            selectedFields={widget.selectedFields || []}
+            refreshInterval={widget.refreshInterval}
+            itemsPerPage={widget.tableConfig?.itemsPerPage || 10}
+          />
+        );
+      
+      case 'card':
+        return (
+          <CardWidget
+            title={widget.title}
+            apiEndpoint={widget.apiEndpoint}
+            selectedFields={widget.selectedFields || []}
+            refreshInterval={widget.refreshInterval}
+            cardType={widget.cardConfig?.cardType || 'watchlist'}
+          />
+        );
+      
+      case 'chart':
+        return (
+          <ChartWidget
+            title={widget.title}
+            apiEndpoint={widget.apiEndpoint}
+            selectedFields={widget.selectedFields || []}
+            refreshInterval={widget.refreshInterval}
+            chartType={widget.chartConfig?.chartType || 'line'}
+            interval={widget.chartConfig?.interval || 'daily'}
+          />
+        );
+      
+      default:
+        return <div>Unknown widget type</div>;
+    }
+  };
+
   return (
     <div ref={setNodeRef} style={style} className="relative group">
       {/* Widget Controls */}
@@ -40,6 +84,15 @@ export function WidgetWrapper({ widget, onRemove }: WidgetWrapperProps) {
         >
           <GripVertical className="w-4 h-4 text-gray-600 dark:text-gray-400" />
         </button>
+        {onConfigure && (
+          <button
+            onClick={() => onConfigure(widget.id)}
+            className="p-2 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700"
+            title="Configure widget"
+          >
+            <Settings className="w-4 h-4 text-gray-600 dark:text-gray-400" />
+          </button>
+        )}
         <button
           onClick={() => {
             if (confirm('Are you sure you want to remove this widget?')) {
@@ -53,14 +106,8 @@ export function WidgetWrapper({ widget, onRemove }: WidgetWrapperProps) {
         </button>
       </div>
 
-      {/* Widget Content - Use Generic Widget */}
-      <GenericWidget
-        title={widget.title}
-        apiEndpoint={widget.apiEndpoint}
-        selectedFields={widget.selectedFields || []}
-        refreshInterval={widget.refreshInterval}
-        displayMode={widget.config?.displayMode as 'card' | 'table' | 'chart'}
-      />
+      {/* Widget Content */}
+      {renderWidget()}
     </div>
   );
 }

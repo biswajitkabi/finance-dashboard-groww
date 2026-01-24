@@ -7,6 +7,9 @@ export const useDashboardStore = create<DashboardState>()(
     (set, get) => ({
       widgets: [],
       theme: 'light',
+      setTheme: (theme: string) => {
+        set({ theme });
+      },
 
       addWidget: (widget: WidgetConfig) => {
         set((state) => ({
@@ -32,20 +35,11 @@ export const useDashboardStore = create<DashboardState>()(
         set({ widgets });
       },
 
-      setTheme: (theme: 'light' | 'dark') => {
-        set({ theme });
-        // Update document class for Tailwind dark mode
-        if (typeof window !== 'undefined') {
-          document.documentElement.classList.toggle('dark', theme === 'dark');
-        }
-      },
-
       exportConfig: () => {
         const state = get();
         return JSON.stringify(
           {
             widgets: state.widgets,
-            theme: state.theme,
             exportedAt: new Date().toISOString(),
           },
           null,
@@ -59,7 +53,6 @@ export const useDashboardStore = create<DashboardState>()(
           if (parsed.widgets && Array.isArray(parsed.widgets)) {
             set({
               widgets: parsed.widgets,
-              theme: parsed.theme || 'light',
             });
           }
         } catch (error) {
